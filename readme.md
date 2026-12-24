@@ -10,7 +10,7 @@
   <a href="https://bundlejs.com/?q=safeish">
     <img alt="bundle size" src="https://deno.bundlejs.com/badge?q=safeish" />
   </a>
-  <a href="https://github.com/frantss/safeish/blob/main/LICENSE">
+  <a href="https://source.tanstack.com/@frantss/safeish/blob/main/LICENSE">
     <img alt="MIT License" src="https://img.shields.io/github/license/frantss/safeish" />
   </a>
 </div>

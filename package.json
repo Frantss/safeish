@@ -10,13 +10,13 @@
     "typescript"
   ],
   "bugs": {
-    "url": "https://github.com/Frantss/safeish/issues"
+    "url": "https://source.tanstack.com/@frantss/safeish/issues"
   },
   "license": "MIT",
   "author": "Frantss <frantss.bongiovanni@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Frantss/safeish"
+    "url": "https://source.tanstack.com/@frantss/safeish"
   },
   "files": [
     "dist"
