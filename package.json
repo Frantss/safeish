@@ -46,13 +46,14 @@
     "fix:format": "vp fmt --write",
     "verify": "pnpm run --parallel \"/^(check:format|check:rules|check:types|test|test:packed)$/\"",
     "check:rules": "vp lint",
-    "check:types": "tsc --noEmit"
+    "check:types": "tsrs --noEmit"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.17.4",
     "@changesets/cli": "^2.29.2",
     "@types/bun": "latest",
     "ts-pattern": "^5.7.0",
+    "tsrs": "catalog:",
     "typescript": "^5.8.3",
     "vite-plus": "catalog:"
   },

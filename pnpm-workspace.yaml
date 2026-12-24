@@ -4,6 +4,7 @@ overrides:
   fflate: 0.8.2
   vite@*: 'catalog:'
 catalog:
+  tsrs: 7.1.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
 peerDependencyRules:
