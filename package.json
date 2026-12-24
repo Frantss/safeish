@@ -37,7 +37,7 @@
     "version": "changeset",
     "release": "changeset version && changeset publish",
     "test": "vp test run",
-    "test:packed": "pnpm run build && sh test/packed.sh",
+    "test:packed": "sh test/packed.sh",
     "test:dev": "vp test --watch",
     "prepare": "vp config",
     "check:format": "vp fmt --check",

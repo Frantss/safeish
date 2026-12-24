@@ -1,5 +1,7 @@
 set -eu
 
+node_modules/.bin/vp pack
+
 dir=$(mktemp -d "${TMPDIR:-/tmp}/safeish.XXXXXXXX")
 trap 'rm -rf "$dir"' EXIT
 tsc="$PWD/node_modules/.bin/tsc"
