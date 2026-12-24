@@ -44,7 +44,7 @@
     "fix:all": "pnpm run fix:rules && pnpm run fix:format",
     "fix:rules": "vp lint --fix",
     "fix:format": "vp fmt --write",
-    "verify": "pnpm run check && pnpm run test && pnpm run test:packed",
+    "verify": "pnpm run --parallel \"/^(check:format|check:rules|check:types|test|test:packed)$/\"",
     "check:rules": "vp lint",
     "check:types": "tsc --noEmit"
   },
