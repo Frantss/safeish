@@ -21,6 +21,8 @@ Functions return either a **result** (`{ ok: true, data }`) or an **error** (`{ 
 
 ## Installation
 
+The npm package is ESM only. Use `import { safeish } from 'safeish'` in an ES module.
+
 ```bash
 npm install safeish
 ```

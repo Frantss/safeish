@@ -32,12 +32,12 @@ export default defineConfig({
     entry: {
       index: 'entries/index.ts',
     },
-    format: ['cjs', 'esm'],
+    format: ['esm'],
     fixedExtension: false,
     dts: true,
     sourcemap: true,
     attw: {
-      profile: 'node16',
+      profile: 'esm-only',
       level: 'error',
     },
   },
