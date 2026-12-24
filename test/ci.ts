@@ -10,7 +10,8 @@ for (let i = 1; i <= 3; i++) {
   const root = mkdtempSync(join(tmpdir(), 'safeish-ci-'));
   const env = { PATH: process.env.PATH, HOME: root, TMPDIR: tmpdir(), CI: 'true' };
   const cwd = join(root, 'project');
-  const git = (...args: string[]) => execFileSync('git', args, { cwd });
+  const clearSteps = () =>
+    rmSync(join(root, '.cache/tanstack-source/ci'), { recursive: true, force: true });
   const read = (path: string) => readFileSync(join(cwd, path), 'utf8');
   const write = (path: string, text: string) => writeFileSync(join(cwd, path), text);
 
@@ -36,16 +37,24 @@ for (let i = 1; i <= 3; i++) {
     );
   }
 
-  try {
+  function checkout() {
     execFileSync('git', ['init', '-q', cwd]);
     execFileSync('tar', ['xf', '-'], { cwd, input: archive });
-    git('add', '-A');
+    execFileSync('git', ['add', '-A'], { cwd });
+  }
+
+  try {
+    checkout();
     run('cold', [], 5);
+    rmSync(cwd, { recursive: true });
+    clearSteps();
+    checkout();
+    run('fresh checkout with warm store', [], 5);
     const test = 'test/safe.spec.ts';
     const src = 'src/result.ts';
     const originalTest = read(test);
     const originalSource = read(src);
-    rmSync(join(root, '.cache/tanstack-source/ci'), { recursive: true, force: true });
+    clearSteps();
     rmSync(join(cwd, 'dist'), { recursive: true, force: true });
     run('warm', [], 5);
     const files = ['dist/index.js', 'dist/index.js.map', 'dist/index.d.ts'];
