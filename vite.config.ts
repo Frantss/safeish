@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+  staged: {
+    '*': 'vp check --no-error-on-unmatched-pattern',
+  },
   resolve: {
     tsconfigPaths: true,
-  },
-  staged: {
-    '*': 'vp check --fix',
   },
   fmt: {
     ignorePatterns: ['dist/**', 'CHANGELOG.md'],

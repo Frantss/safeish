@@ -31,6 +31,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
+    "prepare": "node scripts/install-hooks.mjs",
     "build": "vp pack",
     "check": "pnpm run check:format && pnpm run check:rules && pnpm run check:types",
     "prepublishOnly": "pnpm build",
@@ -39,7 +40,6 @@
     "test": "vp test run",
     "test:packed": "sh test/packed.sh",
     "test:dev": "vp test --watch",
-    "prepare": "vp config",
     "check:format": "vp fmt --check",
     "fix:all": "pnpm run fix:rules && pnpm run fix:format",
     "fix:rules": "vp lint --fix",
@@ -52,6 +52,7 @@
     "@arethetypeswrong/core": "^0.17.4",
     "@changesets/cli": "^2.29.2",
     "@types/bun": "latest",
+    "lefthook": "2.3.3",
     "ts-pattern": "^5.7.0",
     "tsrs": "catalog:",
     "typescript": "^5.8.3",

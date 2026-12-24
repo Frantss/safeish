@@ -17,6 +17,7 @@
 
     "module": "ESNext",
     "declaration": true,
+    "outDir": "dist",
     "paths": {
       "~/src/*": ["./src/*"],
       "~/entries/*": ["./entries/*"]

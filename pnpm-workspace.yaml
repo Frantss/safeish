@@ -1,4 +1,5 @@
 allowBuilds:
+  lefthook: false
   esbuild: false
 overrides:
   fflate: 0.8.2
