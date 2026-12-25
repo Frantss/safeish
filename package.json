@@ -50,11 +50,11 @@
     "check:types": "tsrs --noEmit"
   },
   "devDependencies": {
-    "@arethetypeswrong/core": "^0.17.4",
-    "@changesets/cli": "^2.29.2",
-    "@types/bun": "latest",
-    "deno": "2.9.10",
-    "lefthook": "2.3.3",
+    "@arethetypeswrong/core": "catalog:",
+    "@changesets/cli": "catalog:",
+    "@types/bun": "catalog:",
+    "deno": "catalog:",
+    "lefthook": "catalog:",
     "ts-pattern": "^5.7.0",
     "tsrs": "catalog:",
     "typescript": "catalog:",
