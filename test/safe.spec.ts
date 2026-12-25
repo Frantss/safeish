@@ -17,7 +17,7 @@ it('should return a result when no error is thrown or returned', () => {
 });
 
 it('should return an error when an unhandled error is thrown', () => {
-  const caller = safeish((a: number, b: number) => {
+  const caller = safeish((_a: number, _b: number) => {
     throw 'failed';
   });
 
@@ -37,7 +37,7 @@ it('should return a custom error when it is returned', () => {
     code: 'code',
     message: (context: { message: string }) => context.message,
   });
-  const caller = safeish((a: number, b: number) => {
+  const caller = safeish((_a: number, _b: number) => {
     return custom({ message: 'message' });
   });
 
@@ -58,9 +58,9 @@ it('should return a custom error when it is returned', () => {
 it('returns custom error as unhandled if passed in second argument', () => {
   const custom = defineError({
     code: 'code',
-    message: (context: unknown) => `${context}`,
+    message: (context: unknown) => String(context),
   });
-  const caller = safeish((a: number, b: number) => {
+  const caller = safeish((_a: number, _b: number) => {
     throw 'failed';
   }, custom);
 

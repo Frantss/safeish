@@ -93,7 +93,7 @@ describe('effect', () => {
   it('should not call the effect when the error builder is created', () => {
     const effect = vi.fn();
 
-    const builder = defineError({
+    defineError({
       code: 'code',
       message: () => 'message',
       effect,
