@@ -35,7 +35,7 @@ export const safeish = <
 >(
   handler: (...args: Input) => Output,
   unhandled?: Unhandled,
-) => {
+): ((...args: Input) => Output | ReturnType<Unhandled>) => {
   return (...args: Input) => {
     try {
       return handler(...args);

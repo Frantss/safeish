@@ -30,7 +30,7 @@ export const defineError = <const Code extends string, Context = undefined>({
   code: Code;
   message: (context: Context) => string;
   effect?: (context: NoInfer<Context>) => void | Promise<void>;
-}) => {
+}): SafeishErrorDefinition<Code, Context> => {
   const builder = (context: Context) => {
     if (effect) effect(context);
 

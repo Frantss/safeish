@@ -23,7 +23,7 @@ export const error = <Code extends string, Context>(
   code: Code,
   context: Context,
   message: string,
-) => {
+): SafeishError<Code, Context> => {
   return {
     ok: false,
     error: {
@@ -31,5 +31,5 @@ export const error = <Code extends string, Context>(
       context,
       message,
     },
-  } satisfies SafeishError<Code, Context> as SafeishError<Code, Context>;
+  };
 };

@@ -13,9 +13,9 @@ import type { SafeishResult } from '~/src/types';
  * // { type: 'result', data: { id: 1, name: "Alice" } }
  * ```
  */
-export const result = <Data>(data: Data) => {
+export const result = <Data>(data: Data): SafeishResult<Data> => {
   return {
     ok: true,
     data,
-  } satisfies SafeishResult<Data> as SafeishResult<Data>;
+  };
 };
