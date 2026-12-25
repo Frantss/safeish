@@ -16,31 +16,25 @@ const errors = {
 const someFunctionThatMightFail = safeish(() => {
   const value = Math.random();
 
-  // whenever you get to an error case, return the corresponding error instead of throwing or returning void or undefined
-  // note that calling the error builder will add a sentry breadcrumb, this will be useful for debugging
-  if (value > 0.5) return errors.greater_than_50(value);
   if (value > 0.8) return errors.greater_than_80();
+  if (value > 0.5) return errors.greater_than_50(value);
 
-  // for success cases use safe_result, which will wrap the data in a Safe_Result object
   return result(value);
 });
 
 const outcome = someFunctionThatMightFail();
 
 match(outcome)
-  .with({ ok: true }, (data) => {
-    // handle success
+  .with({ ok: true }, ({ data }) => {
+    console.log(data);
   })
   .with({ error: { code: 'greater_than_50' } }, (error) => {
-    // handle error
-    error.error.context; // number
+    console.log(error.error.context); // number
   })
   .with({ error: { code: 'greater_than_80' } }, (error) => {
-    // handle error
-    error.error.context; // undefined
+    console.log(error.error.context); // undefined
   })
   .with({ error: { code: '~unhandled' } }, (error) => {
-    // handle any unhandled error
-    error.error.context; // unknown
+    console.log(error.error.context); // unknown
   })
   .exhaustive();
