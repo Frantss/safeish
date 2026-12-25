@@ -46,7 +46,7 @@
     "fix:rules": "vp lint --fix",
     "fix:format": "vp fmt --write",
     "verify": "pnpm run --parallel \"/^(check:format|check:rules|check:types|check:jsr|test|test:packed)$/\"",
-    "check:rules": "vp lint",
+    "check:rules": "vp lint --deny-warnings",
     "check:types": "tsrs --noEmit"
   },
   "devDependencies": {
