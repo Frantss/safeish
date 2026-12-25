@@ -17,13 +17,13 @@ export default defineWorkflow('ci', {
   on: [pullRequest({ branches: ['main'] }), push({ branches: ['main'] })],
 }).job('verify', {
   size: 'small',
-  egress: ['registry.npmjs.org'],
+  egress: ['registry.npmjs.org', 'github.com', 'release-assets.githubusercontent.com'],
   steps: [
     setup.pnpm(),
     { name: 'Install', run: 'pnpm install --frozen-lockfile' },
     {
       name: 'Check and test',
-      run: 'pnpm run --parallel "/^(check:format|check:rules|check:types|test)$/"',
+      run: 'pnpm run --parallel "/^(check:format|check:rules|check:types|check:jsr|test)$/"',
       cache: {
         inputs: [
           ...shared,
@@ -31,6 +31,8 @@ export default defineWorkflow('ci', {
           'examples/**',
           '*.md',
           'jsr.json',
+          'LICENSE',
+          'scripts/check-jsr.mjs',
           '.changeset/**',
           '.github/**',
           'lefthook.yml',

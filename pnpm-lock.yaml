@@ -188,6 +188,9 @@ importers:
       '@types/bun':
         specifier: latest
         version: 1.5.0
+      deno:
+        specifier: 2.9.10
+        version: 2.9.10
       lefthook:
         specifier: 2.3.3
         version: 2.3.3
@@ -285,6 +288,38 @@ packages:
 
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
+
+  '@deno/darwin-arm64@2.9.10':
+    resolution: {integrity: sha512-5yrWbeU6xIyhSiQuq2X5+BobKlv2cey35fZ2qxf/rCCXZRz0nnriQ23OE+2odN96egMhxZmtxW9VhNq0AIEybg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@deno/darwin-x64@2.9.10':
+    resolution: {integrity: sha512-bhMwyXqArSKtWkpSD7eCa2gUFF5n+4Ih1+v03PzVDNxFd+thoppZ6QwGoxHJkbYlAt1jpCI2S5VEiP1pd4/TmQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@deno/linux-arm64-glibc@2.9.10':
+    resolution: {integrity: sha512-FVksZNspfenOxc2eOI8vq/ncg3mdcrh7/0MHU/rS5dCDmesVCgQJdiRoV6dVfvLAka1Qv0RYxG8ss3bLCEX1bQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@deno/linux-x64-glibc@2.9.10':
+    resolution: {integrity: sha512-Tb1+MxuGrPT3T7E+tiG0C9W/hbgakzvbkJHI9xPEWlmafODo8S+3FSHxpAQcrXG67/MCpTpB2TR6Lye1xT9S/w==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@deno/win32-arm64@2.9.10':
+    resolution: {integrity: sha512-iJxWFoaezZWK6GuLse2vPPYHXX1TovyChdb33LQRMX8QXqdNcihUhF4jE5wOo5johndV8nshNezzl80H/CpOgw==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@deno/win32-x64@2.9.10':
+    resolution: {integrity: sha512-MNLQPWNm4DgeMOUIswIfBT5oyIhQJsMvlvYR6ARQ7t6Bv9EQXLc8X9iFTJ14fP13zbeTrMntCAHm0CebMZRF9w==}
+    cpu: [x64]
+    os: [win32]
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -1117,6 +1152,10 @@ packages:
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
+
+  deno@2.9.10:
+    resolution: {integrity: sha512-veZiwFnf3Segk/wq2CossWA/u1sB836Wklh4bljjAiV4is4/7hOLs9TWw/AFmLCctGMHa6Daep8AuWb5qwJVfQ==}
+    hasBin: true
 
   dequal@2.0.3:
     resolution: {integrity: sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==}
@@ -1953,6 +1992,24 @@ snapshots:
       human-id: 4.2.1
       prettier: 2.8.8
 
+  '@deno/darwin-arm64@2.9.10':
+    optional: true
+
+  '@deno/darwin-x64@2.9.10':
+    optional: true
+
+  '@deno/linux-arm64-glibc@2.9.10':
+    optional: true
+
+  '@deno/linux-x64-glibc@2.9.10':
+    optional: true
+
+  '@deno/win32-arm64@2.9.10':
+    optional: true
+
+  '@deno/win32-x64@2.9.10':
+    optional: true
+
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
 
@@ -2528,6 +2585,15 @@ snapshots:
       path-key: 3.1.1
       shebang-command: 2.0.0
       which: 2.0.2
+
+  deno@2.9.10:
+    optionalDependencies:
+      '@deno/darwin-arm64': 2.9.10
+      '@deno/darwin-x64': 2.9.10
+      '@deno/linux-arm64-glibc': 2.9.10
+      '@deno/linux-x64-glibc': 2.9.10
+      '@deno/win32-arm64': 2.9.10
+      '@deno/win32-x64': 2.9.10
 
   dequal@2.0.3: {}
 
