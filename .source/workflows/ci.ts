@@ -37,6 +37,7 @@ export default defineWorkflow('ci', {
           '.changeset/**',
           '.github/**',
           'lefthook.yml',
+          'oss.json',
           'scripts/install-hooks.mjs',
           'scripts/test-bundles.mjs',
         ],
