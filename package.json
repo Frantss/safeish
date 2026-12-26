@@ -61,6 +61,7 @@
     "@changesets/cli": "catalog:",
     "@types/bun": "catalog:",
     "deno": "catalog:",
+    "esbuild": "catalog:",
     "lefthook": "catalog:",
     "ts-pattern": "^5.7.0",
     "tsrs": "catalog:",

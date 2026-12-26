@@ -4,11 +4,13 @@ node_modules/.bin/vp pack
 
 dir=$(mktemp -d "${TMPDIR:-/tmp}/safeish.XXXXXXXX")
 trap 'rm -rf "$dir"' EXIT
+root=$PWD
 tsc="$PWD/node_modules/.bin/tsc"
 pnpm --ignore-scripts pack --out "$dir/safeish.tgz"
 cd "$dir"
 printf '{"private":true}\n' > package.json
 npm install --offline --no-audit --no-fund --ignore-scripts --no-package-lock ./safeish.tgz
+node "$root/scripts/test-bundles.mjs"
 
 node --input-type=module <<'JS'
 import assert from 'node:assert/strict';
