@@ -20,6 +20,7 @@ export default defineWorkflow('ci', {
   egress: ['registry.npmjs.org', 'github.com', 'release-assets.githubusercontent.com'],
   steps: [
     setup.pnpm(),
+    { name: 'Audit dependencies', run: 'pnpm audit && pnpm audit signatures' },
     { name: 'Install', run: 'pnpm install --frozen-lockfile' },
     {
       name: 'Check and test',
@@ -37,6 +38,7 @@ export default defineWorkflow('ci', {
           '.github/**',
           'lefthook.yml',
           'scripts/install-hooks.mjs',
+          'scripts/test-bundles.mjs',
         ],
       },
     },
@@ -44,7 +46,7 @@ export default defineWorkflow('ci', {
       name: 'Validate tarball',
       run: 'sh test/packed.sh',
       cache: {
-        inputs: [...shared, 'test/packed.sh', 'readme.md', 'LICENSE'],
+        inputs: [...shared, 'test/packed.sh', 'scripts/test-bundles.mjs', 'readme.md', 'LICENSE'],
         outputs: ['dist'],
       },
     },
