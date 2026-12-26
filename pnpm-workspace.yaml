@@ -3,7 +3,6 @@ allowBuilds:
   lefthook: false
   esbuild: false
 overrides:
-  fflate: 0.8.2
   vite@*: 'catalog:'
 catalog:
   '@arethetypeswrong/core': 0.18.5
