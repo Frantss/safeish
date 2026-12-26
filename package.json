@@ -9,6 +9,7 @@
     "safe",
     "typescript"
   ],
+  "homepage": "https://source.tanstack.com/@frantss/safeish#readme",
   "bugs": {
     "url": "https://source.tanstack.com/@frantss/safeish/issues"
   },
@@ -16,7 +17,7 @@
   "author": "Frantss <frantss.bongiovanni@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://source.tanstack.com/@frantss/safeish"
+    "url": "git+https://source.tanstack.com/@frantss/safeish.git"
   },
   "files": [
     "dist"
@@ -30,6 +31,9 @@
     },
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "prepare": "node scripts/install-hooks.mjs",
     "build": "vp pack",
@@ -37,7 +41,7 @@
     "check:jsr": "node scripts/check-jsr.mjs && deno publish --dry-run --allow-dirty --no-lock",
     "prepublishOnly": "pnpm build",
     "version": "changeset",
-    "release": "changeset version && changeset publish",
+    "release": "pnpm run version:bump && pnpm run verify && changeset publish",
     "test": "vp test run",
     "test:packed": "sh test/packed.sh",
     "test:dev": "vp test --watch",
@@ -47,7 +51,10 @@
     "fix:format": "vp fmt --write",
     "verify": "pnpm run --parallel \"/^(check:format|check:rules|check:types|check:jsr|test|test:packed)$/\"",
     "check:rules": "vp lint --deny-warnings",
-    "check:types": "tsrs --noEmit"
+    "check:types": "tsrs --noEmit",
+    "version:add": "changeset add",
+    "version:status": "changeset status",
+    "version:bump": "changeset version && node scripts/check-jsr.mjs --sync-version && pnpm install --lockfile-only --ignore-scripts && vp fmt --write package.json jsr.json CHANGELOG.md"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
