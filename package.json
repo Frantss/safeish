@@ -24,6 +24,13 @@
   ],
   "type": "module",
   "types": "./dist/index.d.ts",
+  "imports": {
+    "#jsr.json": "./jsr.json",
+    "#package.json": "./package.json",
+    "#entries/*": "./entries/*",
+    "#src/*": "./src/*",
+    "#test/*": "./test/*"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -53,6 +60,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
+    "@frantss/config": "catalog:",
     "@types/bun": "catalog:",
     "deno": "catalog:",
     "esbuild": "catalog:",

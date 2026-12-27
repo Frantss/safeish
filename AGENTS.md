@@ -26,7 +26,8 @@ Read [the Home Repo instructions](../AGENTS.md) first. For a standalone checkout
 - The public surface is the single entry point `entries/index.ts`, which
   re-exports `src/`. A new entry point also needs `package.json` `exports`,
   `jsr.json` `exports`, and `pack.entry` in `vite.config.ts`.
-- Import across modules with the `~/src/*` and `~/entries/*` aliases.
+- Import with the `#src/*` and `#entries/*` aliases of `package.json`, with the file extension. Relative imports are errors.
+- When `vp lint` reports a rule, find its guide with `grep -rl "<rule name>" node_modules/@frantss/config/rules` and read it before you fix the code.
 - Public types use the `Safeish` prefix and live in `src/types.ts`.
 - Tests live in `test/*.spec.ts`, import test APIs from `vite-plus/test`, and
   import the library through the entry points, as users would. Typecheck is

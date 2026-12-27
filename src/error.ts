@@ -1,4 +1,4 @@
-import type { SafeishError } from '~/src/types';
+import type { SafeishError } from '#src/types.ts';
 
 /**
  * Creates a `SafeishError` object representing a failed outcome ("Err").

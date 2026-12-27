@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
+
 import { build } from 'esbuild';
 
 for (const [specifier, budgets] of Object.entries({ safeish: { '*': 519, result: 323 } })) {
   for (const [name, budget] of Object.entries({ unused: 0, ...budgets })) {
     const contents =
-      name === 'unused'
-        ? `import '${specifier}'`
-        : `export ${name === '*' ? '*' : `{ ${name} }`} from '${specifier}'`;
+      name === 'unused' ? `import '${specifier}'` : `export ${name === '*' ? '*' : `{ ${name} }`} from '${specifier}'`;
     const { outputFiles } = await build({
       stdin: { contents, resolveDir: process.cwd() },
       bundle: true,

@@ -1,6 +1,7 @@
 import { assertType, expect, it } from 'vite-plus/test';
-import { result } from '~/entries/index';
-import type { SafeishResult } from '~/src/types';
+
+import { result } from '#entries/index.ts';
+import type { SafeishResult } from '#src/types.ts';
 
 it('should return expected types', () => {
   const instance = result({ a: 1 });

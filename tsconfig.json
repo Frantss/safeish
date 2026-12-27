@@ -1,28 +1,7 @@
 {
+  "extends": "@frantss/config/tsconfig/base.json",
   "compilerOptions": {
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "target": "es2022",
-    "allowJs": true,
-    "moduleDetection": "force",
-    "moduleResolution": "bundler",
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-
-    "strict": true,
-    "strictNullChecks": true,
-    "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true,
-    "noImplicitAny": true,
-
-    "module": "ESNext",
-    "declaration": true,
-    "outDir": "dist",
-    "paths": {
-      "~/src/*": ["./src/*"],
-      "~/entries/*": ["./entries/*"]
-    }
+    "types": ["bun"]
   },
-
-  "exclude": ["dist", "node_modules"]
+  "include": ["entries", "src", "test", "examples", "scripts", "vite.config.ts", ".source"]
 }

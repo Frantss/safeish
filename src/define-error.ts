@@ -1,5 +1,5 @@
-import { error } from '~/src/error';
-import type { SafeishErrorDefinition } from '~/src/types';
+import { error } from '#src/error.ts';
+import type { SafeishErrorDefinition } from '#src/types.ts';
 
 /**
  * Defines a blueprint for creating specific `SafeishError` instances consistently.
@@ -39,7 +39,8 @@ export const defineError = <const Code extends string, Context = undefined>({
 
   builder.code = code;
   builder.message = message;
-  builder.$context = {} as unknown as Context;
+  builder.$context = {};
 
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the definition depends on `Context`, which is unknown here, and `$context` exists only as a type
   return builder as unknown as SafeishErrorDefinition<Code, Context>;
 };

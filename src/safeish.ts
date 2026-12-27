@@ -1,5 +1,5 @@
-import { error } from '~/src/error';
-import type { SafeishError, SafeishErrorDefinition, SafeishResult } from '~/src/types';
+import { error } from '#src/error.ts';
+import type { SafeishError, SafeishErrorDefinition, SafeishResult } from '#src/types.ts';
 
 export const unhandledCode = '~unhandled' as const;
 export type SafeishUnhandledCode = typeof unhandledCode;
@@ -24,14 +24,8 @@ export type SafeishUnhandledCode = typeof unhandledCode;
  */
 export const safeish = <
   Input extends unknown[],
-  Output extends
-    | SafeishResult<unknown>
-    | SafeishError<string, unknown>
-    | SafeishError<SafeishUnhandledCode, unknown>,
-  Unhandled extends SafeishErrorDefinition<string, unknown> = SafeishErrorDefinition<
-    SafeishUnhandledCode,
-    unknown
-  >,
+  Output extends SafeishResult<unknown> | SafeishError<string, unknown> | SafeishError<SafeishUnhandledCode, unknown>,
+  Unhandled extends SafeishErrorDefinition<string, unknown> = SafeishErrorDefinition<SafeishUnhandledCode, unknown>,
 >(
   handler: (...args: Input) => Output,
   unhandled?: Unhandled,
@@ -40,8 +34,9 @@ export const safeish = <
     try {
       return handler(...args);
     } catch (e) {
-      return (unhandled?.(e) ??
-        error(unhandledCode, e, 'An unhandled error occurred')) as unknown as ReturnType<Unhandled>;
+      const failure = unhandled?.(e) ?? error(unhandledCode, e, 'An unhandled error occurred');
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- without `unhandled`, `Unhandled` is its default, which TypeScript cannot infer here
+      return failure as ReturnType<Unhandled>;
     }
   };
 };

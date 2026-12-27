@@ -1,4 +1,4 @@
-import { defineError, result, safeish } from '~/entries/index';
+import { defineError, result, safeish } from '#entries/index.ts';
 
 const errors = {
   greater_than_50: defineError({

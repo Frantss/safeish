@@ -1,5 +1,6 @@
 import { match } from 'ts-pattern';
-import { defineError, result, safeish } from '~/entries/index';
+
+import { defineError, result, safeish } from '#entries/index.ts';
 
 const errors = {
   greater_than_50: defineError({
@@ -28,13 +29,13 @@ match(outcome)
   .with({ ok: true }, ({ data }) => {
     console.log(data);
   })
-  .with({ error: { code: 'greater_than_50' } }, (error) => {
+  .with({ error: { code: 'greater_than_50' } }, error => {
     console.log(error.error.context); // number
   })
-  .with({ error: { code: 'greater_than_80' } }, (error) => {
+  .with({ error: { code: 'greater_than_80' } }, error => {
     console.log(error.error.context); // undefined
   })
-  .with({ error: { code: '~unhandled' } }, (error) => {
+  .with({ error: { code: '~unhandled' } }, error => {
     console.log(error.error.context); // unknown
   })
   .exhaustive();

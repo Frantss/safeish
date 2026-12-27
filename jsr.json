@@ -6,14 +6,7 @@
   "exports": {
     ".": "./entries/index.ts"
   },
-  "imports": {
-    "~/src/define-error": "./src/define-error.ts",
-    "~/src/error": "./src/error.ts",
-    "~/src/result": "./src/result.ts",
-    "~/src/safeish": "./src/safeish.ts",
-    "~/src/types": "./src/types.ts"
-  },
   "publish": {
-    "include": ["entries/index.ts", "src/*.ts", "LICENSE", "readme.md"]
+    "include": ["entries/index.ts", "src/*.ts", "package.json", "LICENSE", "readme.md"]
   }
 }

@@ -1,4 +1,4 @@
-import type { SafeishResult } from '~/src/types';
+import type { SafeishResult } from '#src/types.ts';
 
 /**
  * Creates a `SafeishResult` object representing a successful outcome ("Ok").

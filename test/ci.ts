@@ -10,12 +10,11 @@ for (let i = 1; i <= 3; i++) {
   const root = mkdtempSync(join(tmpdir(), 'safeish-ci-'));
   const env = { PATH: process.env.PATH, HOME: root, TMPDIR: tmpdir(), CI: 'true' };
   const cwd = join(root, 'project');
-  const clearSteps = () =>
-    rmSync(join(root, '.cache/tanstack-source/ci'), { recursive: true, force: true });
+  const clearSteps = () => rmSync(join(root, '.cache/tanstack-source/ci'), { recursive: true, force: true });
   const read = (path: string) => readFileSync(join(cwd, path), 'utf8');
   const write = (path: string, text: string) => writeFileSync(join(cwd, path), text);
 
-  function run(label: string, hits: string[] = [], budget = 0) {
+  const run = (label: string, hits: string[] = [], budget = 0) => {
     const start = performance.now();
     const result = spawnSync(process.execPath, [cli, 'ci', 'run', 'ci', 'verify'], {
       cwd,
@@ -30,18 +29,16 @@ for (let i = 1; i <= 3; i++) {
       return;
     }
     assert.equal(result.status, 0, log);
-    const cached = [...log.matchAll(/^--- (.+?) \(cached\): passed/gm)].map((match) => match[1]);
+    const cached = [...log.matchAll(/^--- (.+?) \(cached\): passed/gm)].map(match => match[1]);
     assert.deepEqual(cached, hits, log);
-    console.log(
-      `${label}: ${seconds.toFixed(3)}s / <${budget}s ${seconds < budget ? 'pass' : 'over'}`,
-    );
-  }
+    console.log(`${label}: ${seconds.toFixed(3)}s / <${budget}s ${seconds < budget ? 'pass' : 'over'}`);
+  };
 
-  function checkout() {
+  const checkout = () => {
     execFileSync('git', ['init', '-q', cwd]);
     execFileSync('tar', ['xf', '-'], { cwd, input: archive });
     execFileSync('git', ['add', '-A'], { cwd });
-  }
+  };
 
   try {
     checkout();
@@ -68,19 +65,11 @@ for (let i = 1; i <= 3; i++) {
     write('naus.json', policy);
     write(test, originalTest.replace("it('", `it('trial ${i}: `));
     run('test edit', ['Validate tarball'], 2);
-    write(
-      src,
-      originalSource
-        .replace('return {', 'const ok = true;\n  return {')
-        .replace('ok: true,', 'ok,'),
-    );
+    write(src, originalSource.replace('return {', 'const ok = true;\n  return {').replace('ok: true,', 'ok,'));
     run('source edit', [], 3);
     assert.notEqual(read('dist/index.js.map'), expected[1]);
     write(src, originalSource);
-    write(
-      test,
-      originalTest.replace('expect(output.data).toBe(3);', 'expect(output.data).toBe(4);'),
-    );
+    write(test, originalTest.replace('expect(output.data).toBe(3);', 'expect(output.data).toBe(4);'));
     run('broken test');
   } finally {
     rmSync(root, { recursive: true, force: true });
