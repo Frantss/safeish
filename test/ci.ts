@@ -62,10 +62,10 @@ for (let i = 1; i <= 3; i++) {
     rmSync(join(cwd, 'dist'), { recursive: true });
     run('unchanged', ['Check and test', 'Validate tarball'], 1);
     assert.deepEqual(files.map(read), expected);
-    const policy = read('oss.json');
-    write('oss.json', policy.replace('pride', 'trial'));
+    const policy = read('naus.json');
+    write('naus.json', policy.replace('pride', 'trial'));
     run('release policy edit', ['Validate tarball'], 2);
-    write('oss.json', policy);
+    write('naus.json', policy);
     write(test, originalTest.replace("it('", `it('trial ${i}: `));
     run('test edit', ['Validate tarball'], 2);
     write(

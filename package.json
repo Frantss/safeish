@@ -40,8 +40,6 @@
     "check": "pnpm run check:format && pnpm run check:rules && pnpm run check:types",
     "check:jsr": "node scripts/check-jsr.mjs && deno publish --dry-run --allow-dirty --no-lock",
     "prepublishOnly": "pnpm build",
-    "version": "changeset",
-    "release": "pnpm run version:bump && pnpm run verify && changeset publish",
     "test": "vp test run",
     "test:packed": "sh test/packed.sh",
     "test:dev": "vp test --watch",
@@ -51,14 +49,10 @@
     "fix:format": "vp fmt --write",
     "verify": "pnpm run --parallel \"/^(check:format|check:rules|check:types|check:jsr|test|test:packed)$/\"",
     "check:rules": "vp lint --deny-warnings",
-    "check:types": "tsrs --noEmit",
-    "version:add": "changeset add",
-    "version:status": "changeset status",
-    "version:bump": "changeset version && node scripts/check-jsr.mjs --sync-version && pnpm install --lockfile-only --ignore-scripts && vp fmt --write package.json jsr.json CHANGELOG.md"
+    "check:types": "tsrs --noEmit"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
-    "@changesets/cli": "catalog:",
     "@types/bun": "catalog:",
     "deno": "catalog:",
     "esbuild": "catalog:",
